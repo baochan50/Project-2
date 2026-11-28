@@ -1,0 +1,167 @@
+--- binding C=hoc_sau ---
+[1] Goal: candidate(dung,hoc_sau)
+    Rule: P22
+    Rule goc: candidate(S,C) :- recommended(S,C)
+    Rule da doi ten: candidate(S_1,C_1) :- recommended(S_1,C_1)
+    Theta dau: {S_1/dung, C_1/hoc_sau}   Theta day du: {S_1/dung, C_1/hoc_sau}
+    Subgoals: [1.1] recommended(dung,hoc_sau)
+    Ket luan: candidate(dung,hoc_sau)
+    [1.1] Goal: recommended(dung,hoc_sau)
+        Rule: P20
+        Rule goc: recommended(S,C) :- course(C),eligible(S,C),course_area(C,A),interested(S,A)
+        Rule da doi ten: recommended(S_2,C_2) :- course(C_2),eligible(S_2,C_2),course_area(C_2,A_2),interested(S_2,A_2)
+        Theta dau: {S_2/dung, C_2/hoc_sau}   Theta day du: {S_2/dung, C_2/hoc_sau, A_2/ai}
+        Subgoals: [1.1.1] course(hoc_sau)
+                  [1.1.2] eligible(dung,hoc_sau)
+                  [1.1.3] course_area(hoc_sau,ai)
+                  [1.1.4] interested(dung,ai)
+        Ket luan: recommended(dung,hoc_sau)
+        [1.1.1] Goal: course(hoc_sau)
+            Fact: F12
+            Subgoals: -
+            Theta: {}
+            Ket luan: course(hoc_sau)
+        [1.1.2] Goal: eligible(dung,hoc_sau)
+            Rule: P14
+            Rule goc: eligible(S,hoc_sau) :- student(S),passed(S,tri_tue_nhan_tao),passed(S,toan_roi_rac),offered(hoc_sau)
+            Rule da doi ten: eligible(S_3,hoc_sau) :- student(S_3),passed(S_3,tri_tue_nhan_tao),passed(S_3,toan_roi_rac),offered(hoc_sau)
+            Theta dau: {S_3/dung}   Theta day du: {S_3/dung}
+            Subgoals: [1.1.2.1] student(dung)
+                      [1.1.2.2] passed(dung,tri_tue_nhan_tao)
+                      [1.1.2.3] passed(dung,toan_roi_rac)
+                      [1.1.2.4] offered(hoc_sau)
+            Ket luan: eligible(dung,hoc_sau)
+            [1.1.2.1] Goal: student(dung)
+                Fact: F04
+                Subgoals: -
+                Theta: {}
+                Ket luan: student(dung)
+            [1.1.2.2] Goal: passed(dung,tri_tue_nhan_tao)
+                Fact: F27
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(dung,tri_tue_nhan_tao)
+            [1.1.2.3] Goal: passed(dung,toan_roi_rac)
+                Fact: F24
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(dung,toan_roi_rac)
+            [1.1.2.4] Goal: offered(hoc_sau)
+                Fact: F49
+                Subgoals: -
+                Theta: {}
+                Ket luan: offered(hoc_sau)
+        [1.1.3] Goal: course_area(hoc_sau,ai)
+            Fact: F55
+            Subgoals: -
+            Theta: {A_2/ai}
+            Ket luan: course_area(hoc_sau,ai)
+        [1.1.4] Goal: interested(dung,ai)
+            Fact: F60
+            Subgoals: -
+            Theta: {}
+            Ket luan: interested(dung,ai)
+
+--- binding C=khai_pha_du_lieu ---
+[1] Goal: candidate(dung,khai_pha_du_lieu)
+    Nhanh thu truoc that bai: P22 -> course(khai_pha_du_lieu) dat (F11), eligible(dung,khai_pha_du_lieu) dat (P13), course_area(khai_pha_du_lieu,data) dat (F54), nhung interested(dung,data) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P23
+    Rule goc: candidate(S,C) :- eligible(S,C),foundation_elective(C)
+    Rule da doi ten: candidate(S_1,C_1) :- eligible(S_1,C_1),foundation_elective(C_1)
+    Theta dau: {S_1/dung, C_1/khai_pha_du_lieu}   Theta day du: {S_1/dung, C_1/khai_pha_du_lieu}
+    Subgoals: [1.1] eligible(dung,khai_pha_du_lieu)
+              [1.2] foundation_elective(khai_pha_du_lieu)
+    Ket luan: candidate(dung,khai_pha_du_lieu)
+    [1.1] Goal: eligible(dung,khai_pha_du_lieu)
+        Rule: P13
+        Rule goc: eligible(S,khai_pha_du_lieu) :- student(S),passed(S,cau_truc_du_lieu),offered(khai_pha_du_lieu)
+        Rule da doi ten: eligible(S_2,khai_pha_du_lieu) :- student(S_2),passed(S_2,cau_truc_du_lieu),offered(khai_pha_du_lieu)
+        Theta dau: {S_2/dung}   Theta day du: {S_2/dung}
+        Subgoals: [1.1.1] student(dung)
+                  [1.1.2] passed(dung,cau_truc_du_lieu)
+                  [1.1.3] offered(khai_pha_du_lieu)
+        Ket luan: eligible(dung,khai_pha_du_lieu)
+        [1.1.1] Goal: student(dung)
+            Fact: F04
+            Subgoals: -
+            Theta: {}
+            Ket luan: student(dung)
+        [1.1.2] Goal: passed(dung,cau_truc_du_lieu)
+            Fact: F25
+            Subgoals: -
+            Theta: {}
+            Ket luan: passed(dung,cau_truc_du_lieu)
+        [1.1.3] Goal: offered(khai_pha_du_lieu)
+            Fact: F48
+            Subgoals: -
+            Theta: {}
+            Ket luan: offered(khai_pha_du_lieu)
+    [1.2] Goal: foundation_elective(khai_pha_du_lieu)
+        Fact: F65
+        Subgoals: -
+        Theta: {}
+        Ket luan: foundation_elective(khai_pha_du_lieu)
+
+--- binding C=tri_tue_nhan_tao ---
+[1] Goal: candidate(dung,tri_tue_nhan_tao)
+    Rule: P22
+    Rule goc: candidate(S,C) :- recommended(S,C)
+    Rule da doi ten: candidate(S_1,C_1) :- recommended(S_1,C_1)
+    Theta dau: {S_1/dung, C_1/tri_tue_nhan_tao}   Theta day du: {S_1/dung, C_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] recommended(dung,tri_tue_nhan_tao)
+    Ket luan: candidate(dung,tri_tue_nhan_tao)
+    [1.1] Goal: recommended(dung,tri_tue_nhan_tao)
+        Rule: P20
+        Rule goc: recommended(S,C) :- course(C),eligible(S,C),course_area(C,A),interested(S,A)
+        Rule da doi ten: recommended(S_2,C_2) :- course(C_2),eligible(S_2,C_2),course_area(C_2,A_2),interested(S_2,A_2)
+        Theta dau: {S_2/dung, C_2/tri_tue_nhan_tao}   Theta day du: {S_2/dung, C_2/tri_tue_nhan_tao, A_2/ai}
+        Subgoals: [1.1.1] course(tri_tue_nhan_tao)
+                  [1.1.2] eligible(dung,tri_tue_nhan_tao)
+                  [1.1.3] course_area(tri_tue_nhan_tao,ai)
+                  [1.1.4] interested(dung,ai)
+        Ket luan: recommended(dung,tri_tue_nhan_tao)
+        [1.1.1] Goal: course(tri_tue_nhan_tao)
+            Fact: F10
+            Subgoals: -
+            Theta: {}
+            Ket luan: course(tri_tue_nhan_tao)
+        [1.1.2] Goal: eligible(dung,tri_tue_nhan_tao)
+            Rule: P12
+            Rule goc: eligible(S,tri_tue_nhan_tao) :- student(S),passed(S,cau_truc_du_lieu),passed(S,xac_suat),offered(tri_tue_nhan_tao)
+            Rule da doi ten: eligible(S_3,tri_tue_nhan_tao) :- student(S_3),passed(S_3,cau_truc_du_lieu),passed(S_3,xac_suat),offered(tri_tue_nhan_tao)
+            Theta dau: {S_3/dung}   Theta day du: {S_3/dung}
+            Subgoals: [1.1.2.1] student(dung)
+                      [1.1.2.2] passed(dung,cau_truc_du_lieu)
+                      [1.1.2.3] passed(dung,xac_suat)
+                      [1.1.2.4] offered(tri_tue_nhan_tao)
+            Ket luan: eligible(dung,tri_tue_nhan_tao)
+            [1.1.2.1] Goal: student(dung)
+                Fact: F04
+                Subgoals: -
+                Theta: {}
+                Ket luan: student(dung)
+            [1.1.2.2] Goal: passed(dung,cau_truc_du_lieu)
+                Fact: F25
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(dung,cau_truc_du_lieu)
+            [1.1.2.3] Goal: passed(dung,xac_suat)
+                Fact: F26
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(dung,xac_suat)
+            [1.1.2.4] Goal: offered(tri_tue_nhan_tao)
+                Fact: F47
+                Subgoals: -
+                Theta: {}
+                Ket luan: offered(tri_tue_nhan_tao)
+        [1.1.3] Goal: course_area(tri_tue_nhan_tao,ai)
+            Fact: F53
+            Subgoals: -
+            Theta: {A_2/ai}
+            Ket luan: course_area(tri_tue_nhan_tao,ai)
+        [1.1.4] Goal: interested(dung,ai)
+            Fact: F60
+            Subgoals: -
+            Theta: {}
+            Ket luan: interested(dung,ai)

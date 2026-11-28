@@ -1,0 +1,167 @@
+--- binding P=cau_truc_du_lieu ---
+[1] Goal: prerequisite(cau_truc_du_lieu,do_an_ai)
+    Nhanh thu truoc that bai: P01 -> requires(do_an_ai,cau_truc_du_lieu) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P02
+    Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,M_1),prerequisite(P_1,M_1)
+    Theta dau: {P_1/cau_truc_du_lieu, C_1/do_an_ai}   Theta day du: {P_1/cau_truc_du_lieu, C_1/do_an_ai, M_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+              [1.2] prerequisite(cau_truc_du_lieu,tri_tue_nhan_tao)
+    Ket luan: prerequisite(cau_truc_du_lieu,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {M_1/tri_tue_nhan_tao}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+    [1.2] Goal: prerequisite(cau_truc_du_lieu,tri_tue_nhan_tao)
+        Rule: P01
+        Rule goc: prerequisite(P,C) :- requires(C,P)
+        Rule da doi ten: prerequisite(P_2,C_2) :- requires(C_2,P_2)
+        Theta dau: {P_2/cau_truc_du_lieu, C_2/tri_tue_nhan_tao}   Theta day du: {P_2/cau_truc_du_lieu, C_2/tri_tue_nhan_tao}
+        Subgoals: [1.2.1] requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+        Ket luan: prerequisite(cau_truc_du_lieu,tri_tue_nhan_tao)
+        [1.2.1] Goal: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+            Fact: F38
+            Subgoals: -
+            Theta: {}
+            Ket luan: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+
+--- binding P=khai_pha_du_lieu ---
+[1] Goal: prerequisite(khai_pha_du_lieu,do_an_ai)
+    Rule: P01
+    Rule goc: prerequisite(P,C) :- requires(C,P)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,P_1)
+    Theta dau: {P_1/khai_pha_du_lieu, C_1/do_an_ai}   Theta day du: {P_1/khai_pha_du_lieu, C_1/do_an_ai}
+    Subgoals: [1.1] requires(do_an_ai,khai_pha_du_lieu)
+    Ket luan: prerequisite(khai_pha_du_lieu,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,khai_pha_du_lieu)
+        Fact: F44
+        Subgoals: -
+        Theta: {}
+        Ket luan: requires(do_an_ai,khai_pha_du_lieu)
+
+--- binding P=lap_trinh ---
+[1] Goal: prerequisite(lap_trinh,do_an_ai)
+    Nhanh thu truoc that bai: P01 -> requires(do_an_ai,lap_trinh) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P02
+    Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,M_1),prerequisite(P_1,M_1)
+    Theta dau: {P_1/lap_trinh, C_1/do_an_ai}   Theta day du: {P_1/lap_trinh, C_1/do_an_ai, M_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+              [1.2] prerequisite(lap_trinh,tri_tue_nhan_tao)
+    Ket luan: prerequisite(lap_trinh,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {M_1/tri_tue_nhan_tao}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+    [1.2] Goal: prerequisite(lap_trinh,tri_tue_nhan_tao)
+        Nhanh thu truoc that bai: P01 -> requires(tri_tue_nhan_tao,lap_trinh) khong co fact/chung minh duoc -> nhanh that bai.
+        Rule: P02
+        Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+        Rule da doi ten: prerequisite(P_2,C_2) :- requires(C_2,M_2),prerequisite(P_2,M_2)
+        Theta dau: {P_2/lap_trinh, C_2/tri_tue_nhan_tao}   Theta day du: {P_2/lap_trinh, C_2/tri_tue_nhan_tao, M_2/cau_truc_du_lieu}
+        Subgoals: [1.2.1] requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+                  [1.2.2] prerequisite(lap_trinh,cau_truc_du_lieu)
+        Ket luan: prerequisite(lap_trinh,tri_tue_nhan_tao)
+        [1.2.1] Goal: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+            Fact: F38
+            Subgoals: -
+            Theta: {M_2/cau_truc_du_lieu}
+            Ket luan: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+        [1.2.2] Goal: prerequisite(lap_trinh,cau_truc_du_lieu)
+            Rule: P01
+            Rule goc: prerequisite(P,C) :- requires(C,P)
+            Rule da doi ten: prerequisite(P_3,C_3) :- requires(C_3,P_3)
+            Theta dau: {P_3/lap_trinh, C_3/cau_truc_du_lieu}   Theta day du: {P_3/lap_trinh, C_3/cau_truc_du_lieu}
+            Subgoals: [1.2.2.1] requires(cau_truc_du_lieu,lap_trinh)
+            Ket luan: prerequisite(lap_trinh,cau_truc_du_lieu)
+            [1.2.2.1] Goal: requires(cau_truc_du_lieu,lap_trinh)
+                Fact: F34
+                Subgoals: -
+                Theta: {}
+                Ket luan: requires(cau_truc_du_lieu,lap_trinh)
+
+--- binding P=toan_roi_rac ---
+[1] Goal: prerequisite(toan_roi_rac,do_an_ai)
+    Nhanh thu truoc that bai: P01 -> requires(do_an_ai,toan_roi_rac) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P02
+    Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,M_1),prerequisite(P_1,M_1)
+    Theta dau: {P_1/toan_roi_rac, C_1/do_an_ai}   Theta day du: {P_1/toan_roi_rac, C_1/do_an_ai, M_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+              [1.2] prerequisite(toan_roi_rac,tri_tue_nhan_tao)
+    Ket luan: prerequisite(toan_roi_rac,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {M_1/tri_tue_nhan_tao}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+    [1.2] Goal: prerequisite(toan_roi_rac,tri_tue_nhan_tao)
+        Nhanh thu truoc that bai: P01 -> requires(tri_tue_nhan_tao,toan_roi_rac) khong co fact/chung minh duoc -> nhanh that bai.
+        Rule: P02
+        Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+        Rule da doi ten: prerequisite(P_2,C_2) :- requires(C_2,M_2),prerequisite(P_2,M_2)
+        Theta dau: {P_2/toan_roi_rac, C_2/tri_tue_nhan_tao}   Theta day du: {P_2/toan_roi_rac, C_2/tri_tue_nhan_tao, M_2/cau_truc_du_lieu}
+        Subgoals: [1.2.1] requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+                  [1.2.2] prerequisite(toan_roi_rac,cau_truc_du_lieu)
+        Ket luan: prerequisite(toan_roi_rac,tri_tue_nhan_tao)
+        [1.2.1] Goal: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+            Fact: F38
+            Subgoals: -
+            Theta: {M_2/cau_truc_du_lieu}
+            Ket luan: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+        [1.2.2] Goal: prerequisite(toan_roi_rac,cau_truc_du_lieu)
+            Rule: P01
+            Rule goc: prerequisite(P,C) :- requires(C,P)
+            Rule da doi ten: prerequisite(P_3,C_3) :- requires(C_3,P_3)
+            Theta dau: {P_3/toan_roi_rac, C_3/cau_truc_du_lieu}   Theta day du: {P_3/toan_roi_rac, C_3/cau_truc_du_lieu}
+            Subgoals: [1.2.2.1] requires(cau_truc_du_lieu,toan_roi_rac)
+            Ket luan: prerequisite(toan_roi_rac,cau_truc_du_lieu)
+            [1.2.2.1] Goal: requires(cau_truc_du_lieu,toan_roi_rac)
+                Fact: F35
+                Subgoals: -
+                Theta: {}
+                Ket luan: requires(cau_truc_du_lieu,toan_roi_rac)
+
+--- binding P=tri_tue_nhan_tao ---
+[1] Goal: prerequisite(tri_tue_nhan_tao,do_an_ai)
+    Rule: P01
+    Rule goc: prerequisite(P,C) :- requires(C,P)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,P_1)
+    Theta dau: {P_1/tri_tue_nhan_tao, C_1/do_an_ai}   Theta day du: {P_1/tri_tue_nhan_tao, C_1/do_an_ai}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+    Ket luan: prerequisite(tri_tue_nhan_tao,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+
+--- binding P=xac_suat ---
+[1] Goal: prerequisite(xac_suat,do_an_ai)
+    Nhanh thu truoc that bai: P01 -> requires(do_an_ai,xac_suat) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P02
+    Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,M_1),prerequisite(P_1,M_1)
+    Theta dau: {P_1/xac_suat, C_1/do_an_ai}   Theta day du: {P_1/xac_suat, C_1/do_an_ai, M_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+              [1.2] prerequisite(xac_suat,tri_tue_nhan_tao)
+    Ket luan: prerequisite(xac_suat,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {M_1/tri_tue_nhan_tao}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+    [1.2] Goal: prerequisite(xac_suat,tri_tue_nhan_tao)
+        Rule: P01
+        Rule goc: prerequisite(P,C) :- requires(C,P)
+        Rule da doi ten: prerequisite(P_2,C_2) :- requires(C_2,P_2)
+        Theta dau: {P_2/xac_suat, C_2/tri_tue_nhan_tao}   Theta day du: {P_2/xac_suat, C_2/tri_tue_nhan_tao}
+        Subgoals: [1.2.1] requires(tri_tue_nhan_tao,xac_suat)
+        Ket luan: prerequisite(xac_suat,tri_tue_nhan_tao)
+        [1.2.1] Goal: requires(tri_tue_nhan_tao,xac_suat)
+            Fact: F39
+            Subgoals: -
+            Theta: {}
+            Ket luan: requires(tri_tue_nhan_tao,xac_suat)

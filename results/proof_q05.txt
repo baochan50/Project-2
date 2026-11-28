@@ -1,0 +1,38 @@
+[1] Goal: candidate(binh,khai_pha_du_lieu)
+    Nhanh thu truoc that bai: P22 -> course(khai_pha_du_lieu) dat (F11), eligible(binh,khai_pha_du_lieu) dat (P13), course_area(khai_pha_du_lieu,data) dat (F54), nhung interested(binh,data) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P23
+    Rule goc: candidate(S,C) :- eligible(S,C),foundation_elective(C)
+    Rule da doi ten: candidate(S_1,C_1) :- eligible(S_1,C_1),foundation_elective(C_1)
+    Theta dau: {S_1/binh, C_1/khai_pha_du_lieu}   Theta day du: {S_1/binh, C_1/khai_pha_du_lieu}
+    Subgoals: [1.1] eligible(binh,khai_pha_du_lieu)
+              [1.2] foundation_elective(khai_pha_du_lieu)
+    Ket luan: candidate(binh,khai_pha_du_lieu)
+    [1.1] Goal: eligible(binh,khai_pha_du_lieu)
+        Rule: P13
+        Rule goc: eligible(S,khai_pha_du_lieu) :- student(S),passed(S,cau_truc_du_lieu),offered(khai_pha_du_lieu)
+        Rule da doi ten: eligible(S_2,khai_pha_du_lieu) :- student(S_2),passed(S_2,cau_truc_du_lieu),offered(khai_pha_du_lieu)
+        Theta dau: {S_2/binh}   Theta day du: {S_2/binh}
+        Subgoals: [1.1.1] student(binh)
+                  [1.1.2] passed(binh,cau_truc_du_lieu)
+                  [1.1.3] offered(khai_pha_du_lieu)
+        Ket luan: eligible(binh,khai_pha_du_lieu)
+        [1.1.1] Goal: student(binh)
+            Fact: F02
+            Subgoals: -
+            Theta: {}
+            Ket luan: student(binh)
+        [1.1.2] Goal: passed(binh,cau_truc_du_lieu)
+            Fact: F21
+            Subgoals: -
+            Theta: {}
+            Ket luan: passed(binh,cau_truc_du_lieu)
+        [1.1.3] Goal: offered(khai_pha_du_lieu)
+            Fact: F48
+            Subgoals: -
+            Theta: {}
+            Ket luan: offered(khai_pha_du_lieu)
+    [1.2] Goal: foundation_elective(khai_pha_du_lieu)
+        Fact: F65
+        Subgoals: -
+        Theta: {}
+        Ket luan: foundation_elective(khai_pha_du_lieu)

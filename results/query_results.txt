@@ -1,0 +1,15 @@
+Q01 | eligible(an,tri_tue_nhan_tao) | - | PROVABLE | proof_q01.txt
+Q02 | recommended(an,tri_tue_nhan_tao) | - | PROVABLE | proof_q02.txt
+Q03 | priority_recommend(an,tri_tue_nhan_tao) | - | PROVABLE | proof_q03.txt
+Q04 | prerequisite(lap_trinh,do_an_ai) | - | PROVABLE | proof_q04.txt
+Q05 | candidate(binh,khai_pha_du_lieu) | - | PROVABLE | proof_q05.txt
+Q06 | eligible(chi,cau_truc_du_lieu) | - | NOT_PROVABLE | -
+Q07 | recommended(binh,khai_pha_du_lieu) | - | NOT_PROVABLE | -
+Q08 | prerequisite(do_an_ai,lap_trinh) | - | NOT_PROVABLE | -
+Q09 | eligible(dung,Course) | Course=[cau_truc_du_lieu, hoc_sau, khai_pha_du_lieu, tri_tue_nhan_tao, xac_suat] | PROVABLE | proof_q09.txt
+Q10 | prerequisite(P,do_an_ai) | P=[cau_truc_du_lieu, khai_pha_du_lieu, lap_trinh, toan_roi_rac, tri_tue_nhan_tao, xac_suat] | PROVABLE | proof_q10.txt
+SQ01 | eligible(ha,hoc_sau) | - | PROVABLE | proof_sq01.txt
+SQ02 | priority_recommend(ha,hoc_sau) | - | PROVABLE | proof_sq02.txt
+SQ03 | eligible(an,do_an_ai) | - | NOT_PROVABLE | -
+SQ04 | recommended(ha,C) | C=[do_an_ai, hoc_sau, tri_tue_nhan_tao] | PROVABLE | proof_sq04.txt
+SQ05 | candidate(dung,C) | C=[hoc_sau, khai_pha_du_lieu, tri_tue_nhan_tao] | PROVABLE | proof_sq05.txt

@@ -1,0 +1,40 @@
+[1] Goal: prerequisite(lap_trinh,do_an_ai)
+    Nhanh thu truoc that bai: P01 -> requires(do_an_ai,lap_trinh) khong co fact/chung minh duoc -> nhanh that bai.
+    Rule: P02
+    Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+    Rule da doi ten: prerequisite(P_1,C_1) :- requires(C_1,M_1),prerequisite(P_1,M_1)
+    Theta dau: {P_1/lap_trinh, C_1/do_an_ai}   Theta day du: {P_1/lap_trinh, C_1/do_an_ai, M_1/tri_tue_nhan_tao}
+    Subgoals: [1.1] requires(do_an_ai,tri_tue_nhan_tao)
+              [1.2] prerequisite(lap_trinh,tri_tue_nhan_tao)
+    Ket luan: prerequisite(lap_trinh,do_an_ai)
+    [1.1] Goal: requires(do_an_ai,tri_tue_nhan_tao)
+        Fact: F43
+        Subgoals: -
+        Theta: {M_1/tri_tue_nhan_tao}
+        Ket luan: requires(do_an_ai,tri_tue_nhan_tao)
+    [1.2] Goal: prerequisite(lap_trinh,tri_tue_nhan_tao)
+        Nhanh thu truoc that bai: P01 -> requires(tri_tue_nhan_tao,lap_trinh) khong co fact/chung minh duoc -> nhanh that bai.
+        Rule: P02
+        Rule goc: prerequisite(P,C) :- requires(C,M),prerequisite(P,M)
+        Rule da doi ten: prerequisite(P_2,C_2) :- requires(C_2,M_2),prerequisite(P_2,M_2)
+        Theta dau: {P_2/lap_trinh, C_2/tri_tue_nhan_tao}   Theta day du: {P_2/lap_trinh, C_2/tri_tue_nhan_tao, M_2/cau_truc_du_lieu}
+        Subgoals: [1.2.1] requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+                  [1.2.2] prerequisite(lap_trinh,cau_truc_du_lieu)
+        Ket luan: prerequisite(lap_trinh,tri_tue_nhan_tao)
+        [1.2.1] Goal: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+            Fact: F38
+            Subgoals: -
+            Theta: {M_2/cau_truc_du_lieu}
+            Ket luan: requires(tri_tue_nhan_tao,cau_truc_du_lieu)
+        [1.2.2] Goal: prerequisite(lap_trinh,cau_truc_du_lieu)
+            Rule: P01
+            Rule goc: prerequisite(P,C) :- requires(C,P)
+            Rule da doi ten: prerequisite(P_3,C_3) :- requires(C_3,P_3)
+            Theta dau: {P_3/lap_trinh, C_3/cau_truc_du_lieu}   Theta day du: {P_3/lap_trinh, C_3/cau_truc_du_lieu}
+            Subgoals: [1.2.2.1] requires(cau_truc_du_lieu,lap_trinh)
+            Ket luan: prerequisite(lap_trinh,cau_truc_du_lieu)
+            [1.2.2.1] Goal: requires(cau_truc_du_lieu,lap_trinh)
+                Fact: F34
+                Subgoals: -
+                Theta: {}
+                Ket luan: requires(cau_truc_du_lieu,lap_trinh)

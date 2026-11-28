@@ -1,0 +1,74 @@
+[1] Goal: priority_recommend(an,tri_tue_nhan_tao)
+    Rule: P21
+    Rule goc: priority_recommend(S,C) :- recommended(S,C),course_area(C,A),career_goal(S,A)
+    Rule da doi ten: priority_recommend(S_1,C_1) :- recommended(S_1,C_1),course_area(C_1,A_1),career_goal(S_1,A_1)
+    Theta dau: {S_1/an, C_1/tri_tue_nhan_tao}   Theta day du: {S_1/an, C_1/tri_tue_nhan_tao, A_1/ai}
+    Subgoals: [1.1] recommended(an,tri_tue_nhan_tao)
+              [1.2] course_area(tri_tue_nhan_tao,ai)
+              [1.3] career_goal(an,ai)
+    Ket luan: priority_recommend(an,tri_tue_nhan_tao)
+    [1.1] Goal: recommended(an,tri_tue_nhan_tao)
+        Rule: P20
+        Rule goc: recommended(S,C) :- course(C),eligible(S,C),course_area(C,A),interested(S,A)
+        Rule da doi ten: recommended(S_2,C_2) :- course(C_2),eligible(S_2,C_2),course_area(C_2,A_2),interested(S_2,A_2)
+        Theta dau: {S_2/an, C_2/tri_tue_nhan_tao}   Theta day du: {S_2/an, C_2/tri_tue_nhan_tao, A_2/ai}
+        Subgoals: [1.1.1] course(tri_tue_nhan_tao)
+                  [1.1.2] eligible(an,tri_tue_nhan_tao)
+                  [1.1.3] course_area(tri_tue_nhan_tao,ai)
+                  [1.1.4] interested(an,ai)
+        Ket luan: recommended(an,tri_tue_nhan_tao)
+        [1.1.1] Goal: course(tri_tue_nhan_tao)
+            Fact: F10
+            Subgoals: -
+            Theta: {}
+            Ket luan: course(tri_tue_nhan_tao)
+        [1.1.2] Goal: eligible(an,tri_tue_nhan_tao)
+            Rule: P12
+            Rule goc: eligible(S,tri_tue_nhan_tao) :- student(S),passed(S,cau_truc_du_lieu),passed(S,xac_suat),offered(tri_tue_nhan_tao)
+            Rule da doi ten: eligible(S_3,tri_tue_nhan_tao) :- student(S_3),passed(S_3,cau_truc_du_lieu),passed(S_3,xac_suat),offered(tri_tue_nhan_tao)
+            Theta dau: {S_3/an}   Theta day du: {S_3/an}
+            Subgoals: [1.1.2.1] student(an)
+                      [1.1.2.2] passed(an,cau_truc_du_lieu)
+                      [1.1.2.3] passed(an,xac_suat)
+                      [1.1.2.4] offered(tri_tue_nhan_tao)
+            Ket luan: eligible(an,tri_tue_nhan_tao)
+            [1.1.2.1] Goal: student(an)
+                Fact: F01
+                Subgoals: -
+                Theta: {}
+                Ket luan: student(an)
+            [1.1.2.2] Goal: passed(an,cau_truc_du_lieu)
+                Fact: F16
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(an,cau_truc_du_lieu)
+            [1.1.2.3] Goal: passed(an,xac_suat)
+                Fact: F17
+                Subgoals: -
+                Theta: {}
+                Ket luan: passed(an,xac_suat)
+            [1.1.2.4] Goal: offered(tri_tue_nhan_tao)
+                Fact: F47
+                Subgoals: -
+                Theta: {}
+                Ket luan: offered(tri_tue_nhan_tao)
+        [1.1.3] Goal: course_area(tri_tue_nhan_tao,ai)
+            Fact: F53
+            Subgoals: -
+            Theta: {A_2/ai}
+            Ket luan: course_area(tri_tue_nhan_tao,ai)
+        [1.1.4] Goal: interested(an,ai)
+            Fact: F57
+            Subgoals: -
+            Theta: {}
+            Ket luan: interested(an,ai)
+    [1.2] Goal: course_area(tri_tue_nhan_tao,ai)
+        Fact: F53
+        Subgoals: -
+        Theta: {A_1/ai}
+        Ket luan: course_area(tri_tue_nhan_tao,ai)
+    [1.3] Goal: career_goal(an,ai)
+        Fact: F62
+        Subgoals: -
+        Theta: {}
+        Ket luan: career_goal(an,ai)
